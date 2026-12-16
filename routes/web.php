@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
 Route::view('/tools', 'tools.index')->name('tools.index');
+Route::view('/tools/template-surat', 'tools.template-surat')->name('tools.template-surat');
 Route::view('/tools/splitfeed', 'tools.splitfeed-ig')->name('tools.splitfeed');
 Route::view('/tools/splitfeed/tiktok', 'tools.splitfeed-tt')->name('tools.splitfeed.tiktok');
 Route::get('/tools/model-foto', function () {

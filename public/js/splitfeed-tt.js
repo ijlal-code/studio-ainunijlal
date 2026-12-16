@@ -11,10 +11,10 @@
   var $ = function(id){ return document.getElementById(id); };
   var frame=$("frame"), preview=$("preview"), overlay=$("overlay");
 
-  function masterW(){ return BASE_W*state.scale; }
+  function masterW(){ return tileX(COLS); }
   function masterH(){ return state.rows*BASE_H*state.scale; }
-  function tileW(c){ return TILE_WS[c]*state.scale; }
-  function tileX(c){ return TILE_XS[c]*state.scale; }
+  function tileW(c){ return TILE_WS[c%3]*state.scale; }
+  function tileX(c){ return (Math.floor(c/3)*BASE_W+TILE_XS[c%3])*state.scale; }
   function tileH(){ return BASE_H*state.scale; }
   function effDims(){
     return (state.rot%180===0) ? {w:state.imgW,h:state.imgH} : {w:state.imgH,h:state.imgW};
@@ -66,7 +66,7 @@
   function render(){
     clampOffset();
     var MW=masterW(), MH=masterH();
-    var pw=716, ph=Math.round(pw*MH/MW);
+    var pw=Math.max(100,Math.min(716,Math.floor(1800*MW/MH))), ph=Math.round(pw*MH/MW);
     if(preview.width!==pw||preview.height!==ph){ preview.width=pw; preview.height=ph; }
     frame.style.aspectRatio=MW+" / "+MH;
     frame.style.setProperty("--ar",(MW/MH).toFixed(4));
@@ -81,7 +81,7 @@
     var total=COLS*state.rows, r,c,el;
     for(c=1;c<COLS;c++){
       el=document.createElement("div"); el.className="gline";
-      el.style.cssText="top:0;bottom:0;width:"+state.gap+"px;left:calc("+(c/COLS*100)+"% - "+(state.gap/2)+"px)";
+      el.style.cssText="top:0;bottom:0;width:"+state.gap+"px;left:calc("+(tileX(c)/masterW()*100)+"% - "+(state.gap/2)+"px)";
       overlay.appendChild(el);
     }
     for(r=1;r<state.rows;r++){
@@ -95,7 +95,7 @@
         el=document.createElement("div"); el.className="badge";
         el.textContent=order;
         el.title="Upload ke-"+order+" (baris "+(r+1)+", kolom "+(c+1)+")";
-        el.style.left=((c+0.5)/COLS*100)+"%";
+        el.style.left=((tileX(c)+tileW(c)/2)/masterW()*100)+"%";
         el.style.top=((r+0.5)/state.rows*100)+"%";
         overlay.appendChild(el);
       }
@@ -105,11 +105,12 @@
   function renderInfo(){
     var MW=masterW(), MH=masterH(), total=COLS*state.rows;
     $("sizeInfo").textContent="Total "+MW.toLocaleString("id-ID")+" × "+MH.toLocaleString("id-ID")+" px · "+total+" postingan";
-    $("stageFoot").innerHTML="Total satu baris <b>"+masterW()+" × "+tileH()+" px</b>, tiap potongan <b>"+tileW(0)+"/"+tileW(1)+"/"+tileW(2)+" × "+tileH()+" px</b>. "+
+    $("stageFoot").innerHTML="Total satu baris <b>"+masterW()+" × "+tileH()+" px</b>; lebar potongan mengikuti pola 239/238/239 dikali skala. "+
       (state.showNumbers ? "Angka di tengah tiap potongan adalah urutan upload-nya — mulai dari <b>1</b> (kanan bawah) sampai <b>"+total+"</b> (kiri atas)."
                          : "Aktifkan nomor urutan upload untuk melihat urutan postingnya.");
     var note="";
-    if(state.scale===1) note="Persis ukuran yang kamu minta: total 716 × 312 px per baris. TikTok akan memperbesar file sekecil ini, jadi hasil bisa kurang tajam.";
+    if(COLS!==3) note="Grid kustom: lebar kolom mengulang pola 239/238/239 piksel dikali skala. Profil TikTok tetap menampilkan 3 kolom.";
+    else if(state.scale===1) note="Persis ukuran yang kamu minta: total 716 × 312 px per baris. TikTok akan memperbesar file sekecil ini, jadi hasil bisa kurang tajam.";
     else if(state.scale===2) note="Rasio sama persis dengan 716 × 312, resolusi dua kali lipat: total 1432 × 624 px per baris. Lebih tajam saat diupload.";
     else note="Rasio sama persis dengan 716 × 312, resolusi tiga kali lipat: total 2148 × 936 px per baris. Paling tajam saat diupload.";
     $("ratioNote").textContent=note;
@@ -160,17 +161,12 @@
   }
 
   /* ---------- ekspor ---------- */
-  function masterCanvas(){
-    var c=document.createElement("canvas");
-    c.width=masterW(); c.height=masterH();
-    drawScene(c.getContext("2d"),c.width,c.height);
-    return c;
-  }
+  function masterCanvas(){ return null; }
   function exportTileCanvas(master,t,w){
-    var scale=w/tileW(t.col), h=Math.round(tileH()*scale);
-    var c=document.createElement("canvas");
-    c.width=w; c.height=h;
-    c.getContext("2d").drawImage(master,tileX(t.col),t.row*tileH(),tileW(t.col),tileH(),0,0,w,h);
+    var ratio=w/tileW(t.col), c=document.createElement("canvas");
+    c.width=w; c.height=Math.max(1,Math.round(tileH()*ratio));
+    var ctx=c.getContext("2d"); ctx.scale(ratio,ratio);
+    ctx.translate(-tileX(t.col),-t.row*tileH()); drawScene(ctx,masterW(),masterH());
     return c;
   }
   function tileBlob(master,t){
@@ -235,8 +231,8 @@
       "SPLIT FEED TIKTOK — PANDUAN UPLOAD",
       "=====================================",
       "",
-      "Grid: 3 kolom x "+state.rows+" baris ("+(COLS*state.rows)+" postingan)",
-      "Ukuran total satu baris: "+masterW()+" x "+tileH()+" px (kolom "+tileW(0)+" + "+tileW(1)+" + "+tileW(2)+" px)",
+      "Grid: "+COLS+" kolom x "+state.rows+" baris ("+(COLS*state.rows)+" postingan)",
+      "Ukuran total satu baris: "+masterW()+" x "+tileH()+" px; lebar kolom mengulang pola 239/238/239 dikali skala.",
       "",
       "URUTAN UPLOAD (posting satu per satu, jangan diselingi postingan lain):"
     ];
@@ -271,7 +267,7 @@
     });
     chain.then(function(){
       files.push({name:"PANDUAN-UPLOAD.txt",data:new TextEncoder().encode(panduanText())});
-      saveBlob(makeZip(files),"split-feed-tiktok-"+masterW()+"x"+tileH()+"-3x"+state.rows+".zip");
+      saveBlob(makeZip(files),"split-feed-tiktok-"+masterW()+"x"+tileH()+"-"+COLS+"x"+state.rows+".zip");
     }).catch(function(){
       // cadangan: unduh satu per satu
       list.forEach(function(t,i){ setTimeout(function(){ downloadTile(t); },i*450); });
@@ -387,9 +383,23 @@
       fn(btn.dataset[attr]);
     });
   }
+  function setGrid(cols, rows) {
+    var oldW=masterW(),oldH=masterH(); COLS=cols; state.rows=rows;
+    state.ox*=masterW()/oldW; state.oy*=masterH()/oldH;
+    $("customCols").value=cols; $("customRows").value=rows;
+    render();
+  }
   segWire("rowsSeg","rows",function(v){
-    var oldH=masterH(); state.rows=parseInt(v,10);
-    state.oy*=masterH()/oldH; render();
+    if(v==="custom") { $("customGrid").hidden=false; return; }
+    $("customGrid").hidden=true; setGrid(3,parseInt(v,10));
+  });
+  $("applyGrid").addEventListener("click",function(){
+    var cols=Number($("customCols").value), rows=Number($("customRows").value);
+    if(!Number.isInteger(cols)||!Number.isInteger(rows)||cols<1||cols>6||rows<1||rows>12||cols*rows>24){
+      $("gridMessage").textContent="Masukkan 1–6 kolom, 1–12 baris, maksimal 24 potongan."; return;
+    }
+    $("gridMessage").textContent=cols===3?"Grid diterapkan. Profil asli menampilkan 3 kolom.":"Grid diterapkan. Profil Instagram dan TikTok tetap menampilkan 3 kolom.";
+    setGrid(cols,rows);
   });
   segWire("ratioSeg","h",function(v){
     var old=state.scale; state.scale=parseInt(v,10);
@@ -411,22 +421,34 @@
   function syncZoomUI(){
     zoomInput.min=(state.fit==="cover")?100:40;
     zoomInput.value=Math.round(state.zoom*100);
-    $("zoomOut").textContent=Math.round(state.zoom*100)+"%";
+    $("zoomOut").value=Math.round(state.zoom*100); $("zoomOut").min=zoomInput.min;
   }
   zoomInput.addEventListener("input",function(){
     state.zoom=parseInt(zoomInput.value,10)/100;
-    $("zoomOut").textContent=zoomInput.value+"%";
+    $("zoomOut").value=zoomInput.value;
     render();
   });
   $("gap").addEventListener("input",function(){
     state.gap=parseInt(this.value,10);
-    $("gapOut").textContent=state.gap+" px";
+    $("gapOut").value=state.gap;
     renderOverlay();
   });
   $("quality").addEventListener("input",function(){
     state.quality=parseInt(this.value,10)/100;
-    $("qualityOut").textContent=this.value;
+    $("qualityOut").value=this.value;
   });
+
+  function linkNumber(numberId, rangeId) {
+    var field=$(numberId), range=$(rangeId);
+    field.addEventListener("change", function(){
+      var value=Number(field.value);
+      if(field.value.trim()==="" || !Number.isFinite(value)) value=Number(range.value);
+      value=Math.max(Number(range.min),Math.min(Number(range.max),Math.round(value)));
+      range.value=value; field.value=value;
+      range.dispatchEvent(new Event("input", {bubbles:true}));
+    });
+  }
+  linkNumber("zoomOut","zoom"); linkNumber("gapOut","gap"); linkNumber("qualityOut","quality");
   $("numBtn").addEventListener("click",function(){
     state.showNumbers=!state.showNumbers;
     this.setAttribute("aria-pressed",state.showNumbers?"true":"false");

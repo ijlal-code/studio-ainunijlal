@@ -16,8 +16,8 @@
     <script src="{{ asset('js/studio-general.js') }}" defer></script>
 </head>
 
-<body>@include('partials.studio-header')<main class="container"><a class="breadcrumb" href="{{ route('tools.index') }}">←
-            Semua tools</a>
+<body>@include('partials.studio-header')<main class="container"><a class="breadcrumb" href="{{ route('tools.index') }}"> Semua
+            tools</a>
         <header class="page-hero reveal"><span class="eyebrow pill">MODEL FOTO / GRATIS</span>
             <h1>Inspirasi pose, <em>siap dicoba.</em></h1>
             <p>Jelajahi sketsa model, lihat perbandingan dengan contoh hasil foto jika tersedia, lalu unduh model yang
@@ -58,7 +58,7 @@
                             <p>{{ $model['category_label'] }} ·
                                 {{ $model['comparison'] ? 'Contoh tersedia' : 'Belum ada contoh' }}</p><a
                                 class="button ghost" href="{{ asset($model['model']) }}" download>Unduh model gratis
-                                ↓</a>
+                            </a>
                         </div>
                     </article>
                 @empty<p class="notice">Model belum tersedia. Periksa folder <code>public/model-foto</code> sesuai

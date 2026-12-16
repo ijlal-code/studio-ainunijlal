@@ -6,8 +6,8 @@
                 href="{{ route('home') }}#prompt">Prompt &amp; Skills</a><a
                 href="{{ route('home') }}#komunitas">Komunitas</a></nav>
         <nav aria-label="Hubungi dan ikuti"><a href="https://ainunijlal.com" target="_blank"
-                rel="noopener noreferrer">Portofolio utama ↗</a><a href="https://www.instagram.com/ainunijlal_ai/"
-                target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="mailto:ijlalainun@gmail.com">Email
-                ↗</a></nav>
+                rel="noopener noreferrer">Portofolio utama </a><a href="https://www.instagram.com/ainunijlal_ai/"
+                target="_blank" rel="noopener noreferrer">Instagram </a><a href="mailto:ijlalainun@gmail.com">Email </a>
+        </nav>
     </div>
 </footer>

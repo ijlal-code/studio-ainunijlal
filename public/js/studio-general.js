@@ -33,10 +33,17 @@
       filter();
     }));
   });
+  const withProfile=document.getElementById('withProfile'), withoutProfile=document.getElementById('withoutProfile');
+  const profileStage=document.querySelector('.stage-col'), profileShell=document.querySelector('.profile-shell');
+  function syncProfile(){ if(profileStage && profileShell) profileShell.setAttribute('aria-hidden', String(profileStage.classList.contains('no-profile') || profileStage.classList.contains('is-compact'))); }
+  if(withProfile && withoutProfile && profileStage){
+    function setProfile(show){ profileStage.classList.toggle('no-profile', !show); withProfile.setAttribute('aria-pressed',String(show)); withoutProfile.setAttribute('aria-pressed',String(!show)); syncProfile(); }
+    withProfile.addEventListener('click',()=>setProfile(true)); withoutProfile.addEventListener('click',()=>setProfile(false)); syncProfile();
+  }
   const marker = document.querySelector('.sticky-sentinel'), stage = document.querySelector('.stage-col');
   if (marker && stage && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver(([entry]) => {
-      stage.classList.toggle('is-compact', !entry.isIntersecting && entry.boundingClientRect.top < 0);
+      stage.classList.toggle('is-compact', !entry.isIntersecting && entry.boundingClientRect.top < 0); syncProfile();
     }, { rootMargin: '-12px 0px 0px 0px', threshold: 0 });
     observer.observe(marker);
   }

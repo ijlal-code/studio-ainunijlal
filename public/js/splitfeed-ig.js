@@ -63,7 +63,7 @@
   function render(){
     clampOffset();
     var MW=masterW(), MH=masterH();
-    var pw=1080, ph=Math.round(pw*MH/MW);
+    var pw=Math.max(100,Math.min(1080,Math.floor(1800*MW/MH))), ph=Math.round(pw*MH/MW);
     if(preview.width!==pw||preview.height!==ph){ preview.width=pw; preview.height=ph; }
     frame.style.aspectRatio=MW+" / "+MH;
     frame.style.setProperty("--ar",(MW/MH).toFixed(4));
@@ -162,18 +162,13 @@
   }
 
   /* ---------- ekspor ---------- */
-  function masterCanvas(){
-    var c=document.createElement("canvas");
-    c.width=masterW(); c.height=masterH();
-    drawScene(c.getContext("2d"),c.width,c.height);
-    return c;
-  }
+  function masterCanvas(){ return null; }
   function tileBlob(master,t){
     return new Promise(function(resolve){
-      var c=document.createElement("canvas");
-      c.width=TILE_W; c.height=state.tileH;
-      c.getContext("2d").drawImage(master,t.col*TILE_W,t.row*state.tileH,TILE_W,state.tileH,0,0,TILE_W,state.tileH);
-      c.toBlob(resolve, state.fmt==="png"?"image/png":"image/jpeg", state.quality);
+      var c=document.createElement("canvas"); c.width=TILE_W; c.height=state.tileH;
+      var ctx=c.getContext("2d"); ctx.translate(-t.col*TILE_W,-t.row*state.tileH);
+      drawScene(ctx,masterW(),masterH());
+      c.toBlob(resolve,state.fmt==="png"?"image/png":"image/jpeg",state.quality);
     });
   }
   function saveBlob(blob,name){
@@ -233,7 +228,7 @@
       "SPLIT FEED INSTAGRAM — PANDUAN UPLOAD",
       "=====================================",
       "",
-      "Grid: 3 kolom x "+state.rows+" baris ("+(COLS*state.rows)+" postingan)",
+      "Grid: "+COLS+" kolom x "+state.rows+" baris ("+(COLS*state.rows)+" postingan)",
       "Ukuran tiap potongan: "+TILE_W+" x "+state.tileH+" px",
       "",
       "URUTAN UPLOAD (posting satu per satu, jangan diselingi postingan lain):"
@@ -268,7 +263,7 @@
     });
     chain.then(function(){
       files.push({name:"PANDUAN-UPLOAD.txt",data:new TextEncoder().encode(panduanText())});
-      saveBlob(makeZip(files),"split-feed-instagram-3x"+state.rows+".zip");
+      saveBlob(makeZip(files),"split-feed-instagram-"+COLS+"x"+state.rows+".zip");
     }).catch(function(){
       // cadangan: unduh satu per satu
       list.forEach(function(t,i){ setTimeout(function(){ downloadTile(t); },i*450); });
@@ -384,9 +379,23 @@
       fn(btn.dataset[attr]);
     });
   }
+  function setGrid(cols, rows) {
+    var oldW=masterW(),oldH=masterH(); COLS=cols; state.rows=rows;
+    state.ox*=masterW()/oldW; state.oy*=masterH()/oldH;
+    $("customCols").value=cols; $("customRows").value=rows;
+    render();
+  }
   segWire("rowsSeg","rows",function(v){
-    var oldH=masterH(); state.rows=parseInt(v,10);
-    state.oy*=masterH()/oldH; render();
+    if(v==="custom") { $("customGrid").hidden=false; return; }
+    $("customGrid").hidden=true; setGrid(3,parseInt(v,10));
+  });
+  $("applyGrid").addEventListener("click",function(){
+    var cols=Number($("customCols").value), rows=Number($("customRows").value);
+    if(!Number.isInteger(cols)||!Number.isInteger(rows)||cols<1||cols>6||rows<1||rows>12||cols*rows>24){
+      $("gridMessage").textContent="Masukkan 1–6 kolom, 1–12 baris, maksimal 24 potongan."; return;
+    }
+    $("gridMessage").textContent=cols===3?"Grid diterapkan. Profil asli menampilkan 3 kolom.":"Grid diterapkan. Profil Instagram dan TikTok tetap menampilkan 3 kolom.";
+    setGrid(cols,rows);
   });
   segWire("ratioSeg","h",function(v){
     var oldH=masterH(); state.tileH=parseInt(v,10);
@@ -407,22 +416,34 @@
   function syncZoomUI(){
     zoomInput.min=(state.fit==="cover")?100:40;
     zoomInput.value=Math.round(state.zoom*100);
-    $("zoomOut").textContent=Math.round(state.zoom*100)+"%";
+    $("zoomOut").value=Math.round(state.zoom*100); $("zoomOut").min=zoomInput.min;
   }
   zoomInput.addEventListener("input",function(){
     state.zoom=parseInt(zoomInput.value,10)/100;
-    $("zoomOut").textContent=zoomInput.value+"%";
+    $("zoomOut").value=zoomInput.value;
     render();
   });
   $("gap").addEventListener("input",function(){
     state.gap=parseInt(this.value,10);
-    $("gapOut").textContent=state.gap+" px";
+    $("gapOut").value=state.gap;
     renderOverlay();
   });
   $("quality").addEventListener("input",function(){
     state.quality=parseInt(this.value,10)/100;
-    $("qualityOut").textContent=this.value;
+    $("qualityOut").value=this.value;
   });
+
+  function linkNumber(numberId, rangeId) {
+    var field=$(numberId), range=$(rangeId);
+    field.addEventListener("change", function(){
+      var value=Number(field.value);
+      if(field.value.trim()==="" || !Number.isFinite(value)) value=Number(range.value);
+      value=Math.max(Number(range.min),Math.min(Number(range.max),Math.round(value)));
+      range.value=value; field.value=value;
+      range.dispatchEvent(new Event("input", {bubbles:true}));
+    });
+  }
+  linkNumber("zoomOut","zoom"); linkNumber("gapOut","gap"); linkNumber("qualityOut","quality");
   $("numBtn").addEventListener("click",function(){
     state.showNumbers=!state.showNumbers;
     this.setAttribute("aria-pressed",state.showNumbers?"true":"false");

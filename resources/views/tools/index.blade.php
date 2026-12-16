@@ -16,7 +16,7 @@
     <script src="{{ asset('js/studio-general.js') }}" defer></script>
 </head>
 
-<body>@include('partials.studio-header')<main class="container"><a class="breadcrumb" href="{{ route('home') }}">← Kembali ke
+<body>@include('partials.studio-header')<main class="container"><a class="breadcrumb" href="{{ route('home') }}"> Kembali ke
             beranda</a>
         <header class="page-hero reveal"><span class="eyebrow pill">THE TOOLBOX / GRATIS</span>
             <h1>Alat untuk ide <em>yang bergerak.</em></h1>
@@ -31,17 +31,28 @@
                 <div class="feature-body"><span class="kicker">INSTAGRAM &amp; TIKTOK</span>
                     <h2>SplitFeed</h2>
                     <p>Bagi satu gambar menjadi potongan yang tersambung untuk grid profil. Diproses langsung di
-                        browser.</p><a class="button primary" href="{{ route('tools.splitfeed') }}">Buka SplitFeed →</a>
+                        browser.</p><a class="button primary" href="{{ route('tools.splitfeed') }}">Buka SplitFeed </a>
+                </div>
+            </article>
+            <article class="tool-feature reveal">
+                <div class="tool-visual surat-visual"><span>02 / TEMPLATE SURAT</span>
+                    <div class="surat-symbol" aria-hidden="true">Aa</div>
+                </div>
+                <div class="feature-body"><span class="kicker">DOKUMEN SIAP EDIT</span>
+                    <h2>Template Surat</h2>
+                    <p>Kumpulan surat dan dokumen kegiatan KKN Manyamba dalam format Word yang dapat diunduh satu per
+                        satu.</p><a class="button primary" href="{{ route('tools.template-surat') }}">Buka Template
+                        Surat</a>
                 </div>
             </article>
             <article class="tool-feature reveal">
                 <div class="tool-visual"><img
                         src="{{ asset('model-foto/cb_polos_celana_panjang/3_Foto_Perbandingan/001.jpg') }}"
-                        alt="Perbandingan model pose dan contoh foto" loading="lazy"><span>02 / MODEL FOTO</span></div>
+                        alt="Perbandingan model pose dan contoh foto" loading="lazy"><span>03 / MODEL FOTO</span></div>
                 <div class="feature-body"><span class="kicker">INSPIRASI POSE</span>
                     <h2>Model Foto</h2>
                     <p>Lihat contoh penggunaannya dan unduh sketsa model pilihan Anda secara gratis.</p><a
-                        class="button primary" href="{{ route('tools.model-foto') }}">Jelajahi Model Foto →</a>
+                        class="button primary" href="{{ route('tools.model-foto') }}">Jelajahi Model Foto </a>
                 </div>
             </article>
         </div>
@@ -50,7 +61,7 @@
                 <div><span class="band-kicker">ADA YANG INGIN DIBUAT?</span>
                     <h2>Ide Anda, <em>cerita berikutnya.</em></h2>
                     <p>Mari diskusikan website atau kebutuhan digital Anda.</p>
-                </div><a class="button band-button" href="{{ route('home') }}#custom">Konsultasi gratis →</a>
+                </div><a class="button band-button" href="{{ route('home') }}#custom">Konsultasi gratis </a>
             </div>
         </div>
     </main>@include('partials.studio-footer')</body>
