@@ -2,30 +2,32 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () { return view('welcome'); })->name('home');
+Route::view('/', 'welcome')->name('home');
 Route::view('/tools', 'tools.index')->name('tools.index');
-Route::view('/tools/splitfeed', 'tools.splitfeed')->name('tools.splitfeed');
+Route::view('/tools/splitfeed', 'tools.splitfeed-ig')->name('tools.splitfeed');
+Route::view('/tools/splitfeed/tiktok', 'tools.splitfeed-tt')->name('tools.splitfeed.tiktok');
 Route::get('/tools/model-foto', function () {
-    $base = public_path('model-foto');
+    // Gunakan hanya koleksi yang berada di public/model-foto. Nama file yang
+    // sama digunakan untuk memasangkan model dan gambar perbandingannya.
+    $collections = [
+        ['folder' => 'cb_polos_celana_panjang', 'label' => 'CB Polos Celana Panjang'],
+    ];
     $models = [];
-    foreach (glob($base . '/2_Model_Yang_Dipakai/*.jpg') ?: [] as $file) {
-        $name = basename($file);
-        $comparison = 'model-foto/3_Foto_Perbandingan/' . $name;
-        $models[] = [
-            'id' => pathinfo($name, PATHINFO_FILENAME),
-            'group' => 'contoh',
-            'model' => 'model-foto/2_Model_Yang_Dipakai/' . $name,
-            'preview' => is_file(public_path($comparison)) ? $comparison : null,
-        ];
+    foreach ($collections as $collection) {
+        $base = 'model-foto/' . $collection['folder'];
+        $files = glob(public_path($base . '/2_Model_Yang_Dipakai/*.jpg')) ?: [];
+        sort($files, SORT_NATURAL);
+        foreach ($files as $file) {
+            $filename = basename($file);
+            $comparison = $base . '/3_Foto_Perbandingan/' . $filename;
+            $models[] = [
+                'id' => pathinfo($filename, PATHINFO_FILENAME),
+                'category' => $collection['folder'],
+                'category_label' => $collection['label'],
+                'model' => $base . '/2_Model_Yang_Dipakai/' . $filename,
+                'comparison' => is_file(public_path($comparison)) ? $comparison : null,
+            ];
+        }
     }
-    foreach (glob($base . '/4_Model_Belum_Dipakai/*.jpg') ?: [] as $file) {
-        $name = basename($file);
-        $models[] = [
-            'id' => pathinfo($name, PATHINFO_FILENAME),
-            'group' => 'baru',
-            'model' => 'model-foto/4_Model_Belum_Dipakai/' . $name,
-            'preview' => null,
-        ];
-    }
-    return view('tools.model-foto', compact('models'));
+    return view('tools.model-foto', compact('models', 'collections'));
 })->name('tools.model-foto');

@@ -1,7 +1,72 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Model Foto | Ainun Ijlal Studio</title><meta name="description" content="Alat dan inspirasi kreatif gratis dari Ainun Ijlal Studio."><link rel="icon" href="{{ asset('favicon.png') }}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="{{ asset('css/tool-shell.css') }}"></head><body><header class="tool-nav"><div class="tool-nav-inner"><a class="tool-brand" href="{{ route('home') }}"><img src="{{ asset('logo.png') }}" alt=""><span>Ainun Ijlal<b>.</b> <small>STUDIO</small></span></a><nav class="tool-nav-links" aria-label="Navigasi utama"><a href="{{ route('home') }}#katalog">Katalog Web</a><a href="{{ route('tools.index') }}">Tools</a><a href="{{ route('home') }}#custom">Kontak</a></nav></div></header><main class="tool-page"><a class="tool-breadcrumb" href="{{ route('tools.index') }}">← Semua tools</a><div class="tool-hero"><span class="tool-eyebrow">FOTO RESOURCE / GRATIS</span><h1>Inspirasi pose,<br><em>siap untuk dicoba.</em></h1><p>Jelajahi model pose. Setiap gambar perbandingan memperlihatkan model dan contoh hasil foto berdampingan. Unduh model yang Anda sukai secara gratis.</p></div><div class="tool-filter" role="group" aria-label="Kategori model"><button type="button" data-category="all" aria-pressed="true">Semua</button><button type="button" data-category="contoh" aria-pressed="false">Dengan contoh foto</button><button type="button" data-category="baru" aria-pressed="false">Belum ada contoh</button></div><p class="model-count" id="model-count" aria-live="polite">{{ count($models) }} model</p><div class="model-grid" id="model-grid">
-@forelse ($models as $model)
-<article class="model-card" data-group="{{ $model['group'] }}"><img class="model-image" loading="lazy" src="{{ asset($model['preview'] ?? $model['model']) }}" alt="{{ $model['preview'] ? 'Perbandingan model dan contoh foto' : 'Sketsa model tanpa contoh foto' }} {{ $model['id'] }}"><div class="model-body"><span class="model-label">{{ $model['preview'] ? 'Model + contoh foto' : 'Model tanpa contoh' }}</span><h2>Model {{ $model['id'] }}</h2><p>{{ $model['preview'] ? 'Lihat sketsa dan contoh hasil foto di atas.' : 'Model tersedia; contoh penggunaan belum disertakan.' }}</p><a class="tool-action" href="{{ asset($model['model']) }}" download>Unduh model gratis ↓</a></div></article>
-@empty
-<p class="model-empty">Model belum tersedia. Pastikan folder foto sudah ditempatkan di public/model-foto.</p>
-@endforelse
-</div><p class="model-empty" id="filter-empty" hidden>Tidak ada model dalam kategori ini.</p></main><script src="{{ asset('js/model-foto.js') }}" defer></script><footer class="tool-footer">Ainun Ijlal Studio · Alat untuk ide yang terus tumbuh.</footer></body></html>
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Unduh model pose dan lihat contoh penggunaannya.">
+    <title>Model Foto | Ainun Ijlal Studio</title>
+    <link rel="icon" href="{{ asset('favicon.png') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/terracotta.css') }}">
+    <script src="{{ asset('js/studio-general.js') }}" defer></script>
+</head>
+
+<body>@include('partials.studio-header')<main class="container"><a class="breadcrumb" href="{{ route('tools.index') }}">←
+            Semua tools</a>
+        <header class="page-hero reveal"><span class="eyebrow pill">MODEL FOTO / GRATIS</span>
+            <h1>Inspirasi pose, <em>siap dicoba.</em></h1>
+            <p>Jelajahi sketsa model, lihat perbandingan dengan contoh hasil foto jika tersedia, lalu unduh model yang
+                Anda suka.</p>
+        </header>
+        <section aria-label="Koleksi model foto">
+            <div class="gallery-controls reveal">
+                <div><span class="filter-label">KATEGORI</span>
+                    <div class="filter-bar" role="group" aria-label="Kategori model foto"><button type="button"
+                            data-model-category="all" aria-pressed="true" class="active">Semua</button>
+                        @foreach ($collections as $collection)
+                            <button type="button" data-model-category="{{ $collection['folder'] }}"
+                                aria-pressed="false">{{ $collection['label'] }}</button>
+                        @endforeach
+                    </div>
+                </div>
+                <div><span class="filter-label">CONTOH FOTO</span>
+                    <div class="filter-bar" role="group" aria-label="Ketersediaan contoh foto"><button type="button"
+                            data-model-example="all" aria-pressed="true" class="active">Semua</button><button
+                            type="button" data-model-example="yes" aria-pressed="false">Ada contoh</button><button
+                            type="button" data-model-example="no" aria-pressed="false">Belum ada contoh</button></div>
+                </div>
+            </div>
+            <p class="result-count" id="model-count" aria-live="polite">{{ count($models) }} model</p>
+            <div class="model-grid">
+                @forelse ($models as $model)
+                    <article class="model-card reveal" data-model-card data-category="{{ $model['category'] }}"
+                        data-example="{{ $model['comparison'] ? 'yes' : 'no' }}"><a class="model-image"
+                            href="{{ asset($model['comparison'] ?? $model['model']) }}" target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Buka gambar {{ $model['id'] }} lebih besar di tab baru"><img
+                                src="{{ asset($model['comparison'] ?? $model['model']) }}" loading="lazy"
+                                decoding="async"
+                                alt="{{ $model['comparison'] ? 'Perbandingan sketsa model dan contoh foto' : 'Sketsa model tanpa contoh foto' }} {{ $model['id'] }}"></a>
+                        <div class="model-body"><span
+                                class="kicker">{{ $model['comparison'] ? 'MODEL + CONTOH' : 'MODEL SAJA' }}</span>
+                            <h2>Model {{ $model['id'] }}</h2>
+                            <p>{{ $model['category_label'] }} ·
+                                {{ $model['comparison'] ? 'Contoh tersedia' : 'Belum ada contoh' }}</p><a
+                                class="button ghost" href="{{ asset($model['model']) }}" download>Unduh model gratis
+                                ↓</a>
+                        </div>
+                    </article>
+                @empty<p class="notice">Model belum tersedia. Periksa folder <code>public/model-foto</code> sesuai
+                        panduan pemasangan.</p>
+                @endforelse
+            </div>
+            <p class="notice" id="model-empty" hidden>Tidak ada model untuk filter ini.</p>
+        </section>
+    </main>@include('partials.studio-footer')</body>
+
+</html>
