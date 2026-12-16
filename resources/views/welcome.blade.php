@@ -58,6 +58,7 @@
         href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/studio.css') }}?v=3">
+    <link rel="stylesheet" href="{{ asset('css/tools.css') }}">
     <script src="{{ asset('js/studio.js') }}?v=3" defer></script>
 </head>
 
@@ -87,6 +88,7 @@
                     Ijlal<span>.</span> <small>STUDIO</small></span></a>
             <nav aria-label="Navigasi utama" class="nav-links">
                 <a href="#katalog" data-i18n="navCatalog">Katalog Web</a>
+                <a href="#tools" data-id="Tools" data-en="Tools">Tools</a>
                 <a href="#custom" data-i18n="navContact">Konsultasi Kustom</a>
                 <a href="https://ainunijlal.com" target="_blank" rel="noopener noreferrer" data-i18n="navMain">Portfolio
                     Utama</a>
@@ -173,6 +175,16 @@
                         class="btn btn-wa general-wa" href="https://wa.me/6287716208495" target="_blank"
                         rel="noopener noreferrer" data-i18n="contactWa">Hubungi via WhatsApp</a>
                 </div>
+            </div>
+        </section>
+        <section id="tools" class="home-tools" aria-labelledby="home-tools-title">
+            <div class="home-tools-intro"><div><span class="eyebrow">THE TOOLBOX / 02</span>
+                <h2 id="home-tools-title" data-id="Ide kecil, hasil lebih besar." data-en="Small tools, bigger ideas.">Ide kecil, hasil lebih besar.</h2>
+                <p data-id="Ruang untuk alat dan sumber kreatif yang bisa Anda gunakan secara gratis." data-en="Free tools and creative resources for your next idea.">Ruang untuk alat dan sumber kreatif yang bisa Anda gunakan secara gratis.</p></div>
+                <a class="home-tools-all" href="{{ route('tools.index') }}" data-id="Lihat semua tools →" data-en="Explore all tools →">Lihat semua tools →</a></div>
+            <div class="home-tools-grid">
+                <a class="home-tool-card" href="{{ route('tools.splitfeed') }}"><span class="home-tool-number">01 / TOOL</span><span class="home-tool-art home-tool-split" aria-hidden="true"><i></i><i></i><i></i></span><span class="home-tool-title">SplitFeed <span>↗</span></span><span data-id="Bagi gambar menjadi grid Instagram yang tersambung." data-en="Split an image into a seamless Instagram grid.">Bagi gambar menjadi grid Instagram yang tersambung.</span></a>
+                <a class="home-tool-card" href="{{ route('tools.model-foto') }}"><span class="home-tool-number">02 / RESOURCE</span><span class="home-tool-art home-tool-photo"><img src="{{ asset('model-foto/3_Foto_Perbandingan/001.jpg') }}" alt="Contoh perbandingan model dan hasil foto" loading="lazy"></span><span class="home-tool-title">Model Foto <span>↗</span></span><span data-id="Temukan inspirasi pose dan unduh modelnya secara gratis." data-en="Find pose inspiration and download the models for free.">Temukan inspirasi pose dan unduh modelnya secara gratis.</span></a>
             </div>
         </section>
         <section class="services" aria-labelledby="services-title">
