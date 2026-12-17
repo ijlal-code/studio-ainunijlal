@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/terracotta.css') }}">
     <script src="{{ asset('js/studio-general.js') }}" defer></script>
@@ -23,6 +23,7 @@
             <p>Jelajahi sketsa model, lihat perbandingan dengan contoh hasil foto jika tersedia, lalu unduh model yang
                 Anda suka.</p>
         </header>
+        @if ($catalogUnavailable)<p class="notice catalog-error" role="status">Katalog sementara tidak tersedia. Silakan coba lagi nanti.</p>@endif
         <section aria-label="Koleksi model foto">
             <div class="gallery-controls reveal">
                 <div><span class="filter-label">KATEGORI</span>
@@ -46,10 +47,10 @@
                 @forelse ($models as $model)
                     <article class="model-card reveal" data-model-card data-category="{{ $model['category'] }}"
                         data-example="{{ $model['comparison'] ? 'yes' : 'no' }}"><a class="model-image"
-                            href="{{ asset($model['comparison'] ?? $model['model']) }}" target="_blank"
+                            href="{{ $model['comparison_url'] ?? $model['model_url'] }}" target="_blank"
                             rel="noopener noreferrer"
                             aria-label="Buka gambar {{ $model['id'] }} lebih besar di tab baru"><img
-                                src="{{ asset($model['comparison'] ?? $model['model']) }}" loading="lazy"
+                                src="{{ $model['comparison_url'] ?? $model['model_url'] }}" loading="lazy"
                                 decoding="async"
                                 alt="{{ $model['comparison'] ? 'Perbandingan sketsa model dan contoh foto' : 'Sketsa model tanpa contoh foto' }} {{ $model['id'] }}"></a>
                         <div class="model-body"><span
@@ -57,12 +58,11 @@
                             <h2>Model {{ $model['id'] }}</h2>
                             <p>{{ $model['category_label'] }} ·
                                 {{ $model['comparison'] ? 'Contoh tersedia' : 'Belum ada contoh' }}</p><a
-                                class="button ghost" href="{{ asset($model['model']) }}" download>Unduh model gratis
+                                class="button ghost" href="{{ route('tools.download.model', [$model['category'], $model['id']]) }}">Unduh model gratis
                             </a>
                         </div>
                     </article>
-                @empty<p class="notice">Model belum tersedia. Periksa folder <code>public/model-foto</code> sesuai
-                        panduan pemasangan.</p>
+                @empty<p class="notice">{{ $catalogUnavailable ? 'Data model belum dapat dimuat.' : 'Belum ada model dalam katalog.' }}</p>
                 @endforelse
             </div>
             <p class="notice" id="model-empty" hidden>Tidak ada model untuk filter ini.</p>

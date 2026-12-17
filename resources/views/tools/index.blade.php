@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/terracotta.css') }}">
     <script src="{{ asset('js/studio-general.js') }}" defer></script>
@@ -46,9 +46,11 @@
                 </div>
             </article>
             <article class="tool-feature reveal">
-                <div class="tool-visual"><img
-                        src="{{ asset('model-foto/cb_polos_celana_panjang/3_Foto_Perbandingan/001.jpg') }}"
-                        alt="Perbandingan model pose dan contoh foto" loading="lazy"><span>03 / MODEL FOTO</span></div>
+                <div class="tool-visual">@if ($previewUrl)
+                    <img src="{{ $previewUrl }}" alt="Perbandingan model pose dan contoh foto" loading="lazy">
+                    @else
+                    <div class="catalog-image-placeholder" aria-hidden="true">M</div>
+                    @endif<span>03 / MODEL FOTO</span></div>
                 <div class="feature-body"><span class="kicker">INSPIRASI POSE</span>
                     <h2>Model Foto</h2>
                     <p>Lihat contoh penggunaannya dan unduh sketsa model pilihan Anda secara gratis.</p><a
