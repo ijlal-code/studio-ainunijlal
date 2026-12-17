@@ -14,8 +14,8 @@
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/studio-green-v2.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/studio-motion-v1.css') }}">
-    <script src="{{ asset('js/studio-general-v3.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ asset('css/studio-motion-v2.css') }}">
+    <script src="{{ asset('js/studio-general-v4.js') }}" defer></script>
 </head>
 
 <body class="home-page">
@@ -29,7 +29,7 @@
             <div class="hero-actions reveal"><a class="button primary" href="#web">Jelajahi studio <span
                         aria-hidden="true"></span></a><a class="button ghost" href="{{ route('tools.index') }}">Lihat
                     tools gratis <span aria-hidden="true"></span></a></div>
-            <img class="home-banner" src="{{ asset('banner/01-beranda.webp') }}" alt="" width="1200" height="675" loading="lazy" decoding="async">
+
         </section>
         <div class="container">
             <div class="stats reveal">
@@ -38,7 +38,7 @@
                 <div><strong>1</strong><span>Ruang untuk ide</span></div>
             </div>
         </div>
-        <section class="section container" aria-labelledby="explore-title">
+        <section class="section container explore-section" aria-labelledby="explore-title">
             <div class="section-heading reveal">
                 <div><span class="kicker">TEMUKAN DI STUDIO</span>
                     <h2 id="explore-title">Mulai dari <em>mana saja.</em></h2>
@@ -144,7 +144,7 @@
             </div>
         </section>
         <section class="section container" id="custom">
-            <img class="custom-banner reveal" src="{{ asset('banner/11-layanan-custom.webp') }}" alt="" width="1200" height="675" loading="lazy" decoding="async">
+
             <div class="closing-band reveal">
                 <div><span class="band-kicker">PUNYA IDE LAIN?</span>
                     <h2>Mari wujudkan <em>bersama.</em></h2>

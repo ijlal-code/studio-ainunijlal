@@ -15,10 +15,10 @@
         rel="stylesheet" />
     <link href="{{ asset('css/splitfeed-base.css') }}" rel="stylesheet" />
     <link href="{{ asset('css/studio-green-v2.css') }}" rel="stylesheet" />
-    <link href="{{ asset('css/studio-motion-v1.css') }}" rel="stylesheet" />
+    <link href="{{ asset('css/studio-motion-v2.css') }}" rel="stylesheet" />
     <link href="{{ asset('css/splitfeed-green-v2.css') }}" rel="stylesheet" />
     <link href="{{ asset('css/splitfeed-grid-v1.css') }}" rel="stylesheet" />
-    <script defer="" src="{{ asset('js/studio-general-v3.js') }}"></script>
+    <script defer="" src="{{ asset('js/studio-general-v4.js') }}"></script>
     <script defer="" src="{{ asset('js/splitfeed-tt.js') }}"></script>
 </head>
 

@@ -13,8 +13,8 @@
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/studio-green-v2.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/studio-motion-v1.css') }}">
-    <script src="{{ asset('js/studio-general-v3.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ asset('css/studio-motion-v2.css') }}">
+    <script src="{{ asset('js/studio-general-v4.js') }}" defer></script>
 </head>
 
 <body>@include('partials.studio-header')<main class="container"><a class="breadcrumb" href="{{ route('home') }}"> Kembali ke
