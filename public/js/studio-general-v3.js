@@ -10,7 +10,46 @@
     reveals.forEach(el => observer.observe(el));
   }
   const mobile = document.querySelector('.mobile-nav');
-  if (mobile) mobile.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mobile.open = false; }));
+  if (mobile) {
+    const summary = mobile.querySelector('summary');
+    const menu = mobile.querySelector('nav');
+    let closeTimer = null, version = 0;
+    if (summary && menu) {
+      mobile.setAttribute('data-menu-enhanced', '');
+      function setMenu(show, returnFocus = false) {
+        const current = ++version;
+        clearTimeout(closeTimer);
+        summary.setAttribute('aria-expanded', String(show));
+        summary.setAttribute('aria-label', show ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+        if (show) {
+          mobile.open = true;
+          menu.inert = false;
+          // Commit the closed state first, then animate the visible state.
+          void menu.offsetWidth;
+          requestAnimationFrame(() => { if (current === version) mobile.classList.add('menu-visible'); });
+        } else {
+          if (returnFocus || menu.contains(document.activeElement)) summary.focus();
+          mobile.classList.remove('menu-visible');
+          menu.inert = true;
+          if (motion.matches) mobile.open = false;
+          else closeTimer = setTimeout(() => { if (current === version) mobile.open = false; }, 260);
+        }
+      }
+      summary.addEventListener('click', event => {
+        event.preventDefault();
+        setMenu(summary.getAttribute('aria-expanded') !== 'true');
+      });
+      mobile.querySelectorAll('nav a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+      document.addEventListener('pointerdown', event => {
+        if (mobile.open && !mobile.contains(event.target)) setMenu(false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && mobile.open) { event.preventDefault(); setMenu(false, true); }
+      });
+      summary.setAttribute('aria-expanded', String(mobile.open));
+      if (mobile.open) mobile.classList.add('menu-visible');
+    }
+  }
   const webButtons = [...document.querySelectorAll('[data-web-filter]')];
   const webCards = [...document.querySelectorAll('[data-web-card]')];
   const more = document.getElementById('web-load-more');
@@ -22,14 +61,26 @@
       if (matches) matched++;
       card.hidden = !matches || matched > webLimit;
     });
-    if (more) more.hidden = matched <= webLimit;
+    if (more) {
+      more.hidden = matched <= 6;
+      more.textContent = webLimit >= matched ? 'Lihat lebih sedikit' : 'Lihat lebih banyak';
+    }
   }
   webButtons.forEach(button => button.addEventListener('click', () => {
     webCategory = button.dataset.webFilter; webLimit = 6;
     webButtons.forEach(b => { const on = b === button; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
     renderWeb();
   }));
-  if (more) { more.addEventListener('click', () => { webLimit += 6; renderWeb(); }); renderWeb(); }
+  if (more) {
+    more.addEventListener('click', () => {
+      const total = webCards.filter(card => webCategory === 'all' || card.dataset.webCard === webCategory).length;
+      const collapsing = webLimit >= total;
+      webLimit = collapsing ? 6 : webLimit + 6;
+      renderWeb();
+      if (collapsing) requestAnimationFrame(() => more.scrollIntoView({ block: 'nearest', behavior: motion.matches ? 'auto' : 'smooth' }));
+    });
+    renderWeb();
+  }
   const header = document.querySelector('.home-page .site-header');
   const topButton = document.getElementById('back-to-top');
   if (header || topButton) {

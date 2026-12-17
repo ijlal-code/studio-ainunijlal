@@ -14,3 +14,14 @@
 @media(prefers-reduced-motion:no-preference){.js-motion .reveal:not(.is-visible),.js-motion .reveal:nth-child(n):not(.is-visible){opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(0,.0,.2,1),transform .7s cubic-bezier(0,.0,.2,1)}.js-motion .reveal.is-visible{opacity:1;transform:none;transition:opacity .7s cubic-bezier(0,.0,.2,1),transform .7s cubic-bezier(0,.0,.2,1)}::view-transition-group(model-photo){animation-duration:.6s;animation-timing-function:cubic-bezier(.45,0,.55,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.6s}}
 @media(max-width:560px){.home-banner,.page-banner,.split-banner,.custom-banner{margin-block:24px;border-radius:12px}.home-page .site-header.is-shrunk .site-nav{min-height:62px}.home-page .site-header.is-shrunk{width:calc(100% - 20px);top:8px}.back-to-top{right:12px;bottom:12px}.back-to-top span{font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.home-page .site-header,.home-page .site-header .site-nav{transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:0s!important}}
+
+/* Menu seluler: JS mempertahankan <details> terbuka selama animasi tutup. */
+.mobile-nav[data-menu-enhanced][open] nav{opacity:0;transform:translateY(-8px) scale(.98);transform-origin:top right;pointer-events:none;transition:opacity .24s ease,transform .24s cubic-bezier(.2,.7,.2,1)}
+.mobile-nav[data-menu-enhanced][open].menu-visible nav{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.mobile-nav .menu-icon i{transition:transform .24s ease,opacity .18s ease;transform-origin:center}
+.mobile-nav.menu-visible .menu-icon i:first-child{transform:translateY(6px) rotate(45deg)}
+.mobile-nav.menu-visible .menu-icon i:nth-child(2){opacity:0}
+.mobile-nav.menu-visible .menu-icon i:last-child{transform:translateY(-6px) rotate(-45deg)}
+.back-to-top{width:48px;height:48px;min-height:48px;padding:0;display:grid;place-items:center;font-size:24px;line-height:1}
+.back-to-top span{display:none}
+@media(prefers-reduced-motion:reduce){.mobile-nav[data-menu-enhanced][open] nav,.mobile-nav .menu-icon i{transition:none!important}}
