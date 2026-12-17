@@ -12,13 +12,13 @@ Route::get('/tools', function (R2Catalog $catalog) {
 })->name('tools.index');
 Route::get('/tools/template-surat', function (R2Catalog $catalog) {
     $data = $catalog->read();
-    return view('tools.template-surat', ['documents' => $data['documents'], 'catalogUnavailable' => $data['unavailable']]);
+    return view('tools.template-surat', ['documents' => $data['documents'], 'catalogUnavailable' => $data['unavailable'], 'catalogFallback' => $data['fallback']]);
 })->name('tools.template-surat');
 Route::view('/tools/splitfeed', 'tools.splitfeed-ig')->name('tools.splitfeed');
 Route::view('/tools/splitfeed/tiktok', 'tools.splitfeed-tt')->name('tools.splitfeed.tiktok');
 Route::get('/tools/model-foto', function (R2Catalog $catalog) {
     $data = $catalog->read();
-    return view('tools.model-foto', ['models' => $data['models'], 'collections' => $data['collections'], 'catalogUnavailable' => $data['unavailable']]);
+    return view('tools.model-foto', ['models' => $data['models'], 'collections' => $data['collections'], 'catalogUnavailable' => $data['unavailable'], 'catalogFallback' => $data['fallback']]);
 })->name('tools.model-foto');
 Route::get('/tools/unduh/model/{category}/{id}', function (string $category, string $id, R2Catalog $catalog) {
     $data = $catalog->read();

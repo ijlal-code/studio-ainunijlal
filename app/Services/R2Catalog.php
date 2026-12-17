@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
@@ -34,28 +33,36 @@ class R2Catalog
         return $this->baseUrl() . '/' . implode('/', array_map('rawurlencode', explode('/', $key)));
     }
 
-    /** @return array{collections: array, models: array, documents: array, unavailable: bool} */
+    /** @return array{collections: array, models: array, documents: array, unavailable: bool, fallback: bool} */
     public function read(): array
     {
-        $empty = ['collections' => [], 'models' => [], 'documents' => [], 'unavailable' => true];
+        $empty = ['collections' => [], 'models' => [], 'documents' => [], 'unavailable' => true, 'fallback' => false];
         try {
             $base = $this->baseUrl();
-            $data = Cache::store('file')->remember('r2-catalog-v1-' . hash('sha256', $base),
-                (int) config('r2_catalog.cache_seconds', 300), function () use ($base) {
-                    $response = Http::acceptJson()->connectTimeout(3)->timeout(10)
-                        ->withOptions(['allow_redirects' => false])
-                        ->get($base . '/catalog/manifest.json');
-                    if (! $response->successful()) {
-                        throw new RuntimeException('Manifest R2 tidak dapat dibaca.');
-                    }
-                    $data = $response->json();
-                    if (! is_array($data) || ($data['version'] ?? null) !== 1
-                        || ! is_array($data['collections'] ?? null) || ! is_array($data['models'] ?? null)
-                        || ! is_array($data['documents'] ?? null)) {
-                        throw new RuntimeException('Format manifest R2 tidak valid.');
-                    }
-                    return $data;
-                });
+            // Cache file tidak dipakai: beberapa shared/serverless host tidak mengizinkan penulisan.
+            // Jika server tidak bisa menghubungi R2, pakai indeks cadangan yang disertakan.
+            $fallback = false;
+            try {
+                $response = Http::acceptJson()->connectTimeout(2)->timeout(5)
+                    ->withOptions(['allow_redirects' => false])->get($base . '/catalog/manifest.json');
+                if (! $response->successful()) {
+                    throw new RuntimeException('Manifest publik tidak tersedia, HTTP ' . $response->status());
+                }
+                $data = $response->json();
+                if (! is_array($data) || ($data['version'] ?? null) !== 1
+                    || ! is_array($data['collections'] ?? null) || ! is_array($data['models'] ?? null)
+                    || ! is_array($data['documents'] ?? null)) {
+                    throw new RuntimeException('Format manifest tidak valid.');
+                }
+            } catch (Throwable $e) {
+                try { Log::warning('Manifest R2 tidak dapat dibaca; indeks cadangan digunakan.', ['exception_type' => get_class($e)]); } catch (Throwable $ignored) {}
+                $data = config('r2_catalog_fallback');
+                if (! is_array($data) || ! is_array($data['collections'] ?? null)
+                    || ! is_array($data['models'] ?? null) || ! is_array($data['documents'] ?? null)) {
+                    throw new RuntimeException('Indeks cadangan tidak tersedia.');
+                }
+                $fallback = true;
+            }
             $collections = [];
             foreach ($data['collections'] as $collection) {
                 if (is_array($collection) && is_string($collection['folder'] ?? null)
@@ -95,9 +102,9 @@ class R2Catalog
                 $documents[] = $document;
             }
             return ['collections' => array_values($collections), 'models' => $models,
-                'documents' => $documents, 'unavailable' => false];
+                'documents' => $documents, 'unavailable' => false, 'fallback' => $fallback];
         } catch (Throwable $e) {
-            Log::warning('Katalog R2 gagal dimuat.', ['exception_type' => get_class($e)]);
+            try { Log::warning('Katalog R2 gagal dimuat.', ['exception_type' => get_class($e)]); } catch (Throwable $ignored) {}
             return $empty;
         }
     }
@@ -108,13 +115,16 @@ class R2Catalog
         $url = $this->objectUrl($key, $prefix);
         abort_unless($url, 404);
         try {
-            $upstream = Http::connectTimeout(5)->timeout(60)
+            $upstream = Http::connectTimeout(3)->timeout(20)
                 ->withOptions(['stream' => true, 'allow_redirects' => false])->get($url);
             if (! $upstream->successful()) {
-                abort($upstream->status() === 404 ? 404 : 503, 'Berkas sementara tidak tersedia.');
+                // URL tetap milik R2 dan dibentuk hanya dari key yang tercatat pada katalog.
+                return redirect()->away($url);
             }
-        } catch (\Illuminate\Http\Client\ConnectionException $e) {
-            abort(503, 'Berkas sementara tidak tersedia.');
+        } catch (Throwable $e) {
+            // Bila jaringan server terhalang, biarkan browser mengakses objek publik langsung.
+            try { Log::warning('Proxy unduhan R2 gagal; menggunakan tautan publik.', ['exception_type' => get_class($e)]); } catch (Throwable $ignored) {}
+            return redirect()->away($url);
         }
         $body = $upstream->toPsrResponse()->getBody();
         $type = $prefix === 'template-surat'

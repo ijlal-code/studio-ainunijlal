@@ -12,7 +12,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/terracotta.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/studio-green-v2.css') }}">
     <script src="{{ asset('js/studio-general.js') }}" defer></script>
 </head>
 
@@ -23,7 +23,8 @@
             <p>Jelajahi sketsa model, lihat perbandingan dengan contoh hasil foto jika tersedia, lalu unduh model yang
                 Anda suka.</p>
         </header>
-        @if ($catalogUnavailable)<p class="notice catalog-error" role="status">Katalog sementara tidak tersedia. Silakan coba lagi nanti.</p>@endif
+        @if ($catalogFallback)<p class="notice catalog-warning" role="status">Katalog cadangan sedang digunakan. Foto dan dokumen tetap diambil dari Cloudflare; perubahan katalog terbaru mungkin belum tampil.</p>@endif
+@if ($catalogUnavailable)<p class="notice catalog-error" role="status">Katalog sementara tidak tersedia. Silakan coba lagi nanti.</p>@endif
         <section aria-label="Koleksi model foto">
             <div class="gallery-controls reveal">
                 <div><span class="filter-label">KATEGORI</span>

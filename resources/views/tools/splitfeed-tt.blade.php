@@ -14,8 +14,8 @@
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
         rel="stylesheet" />
     <link href="{{ asset('css/splitfeed-base.css') }}" rel="stylesheet" />
-    <link href="{{ asset('css/terracotta.css') }}" rel="stylesheet" />
-    <link href="{{ asset('css/splitfeed-theme.css') }}" rel="stylesheet" />
+    <link href="{{ asset('css/studio-green-v2.css') }}" rel="stylesheet" />
+    <link href="{{ asset('css/splitfeed-green-v2.css') }}" rel="stylesheet" />
     <script defer="" src="{{ asset('js/studio-general.js') }}"></script>
     <script defer="" src="{{ asset('js/splitfeed-tt.js') }}"></script>
 </head>
