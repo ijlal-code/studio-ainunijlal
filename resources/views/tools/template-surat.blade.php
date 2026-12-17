@@ -12,7 +12,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/studio-green-v2.css') }}">
-    <script src="{{ asset('js/studio-general.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ asset('css/studio-motion-v1.css') }}">
+    <script src="{{ asset('js/studio-general-v3.js') }}" defer></script>
 </head>
 
 <body>
@@ -23,6 +24,7 @@
             <p>Kumpulan template surat dan dokumen kegiatan KKN Manyamba. Unduh file Word yang dibutuhkan, lalu
                 sesuaikan isinya sebelum digunakan.</p>
         </header>
+    <img class="page-banner reveal" src="{{ asset('banner/09-template-surat.webp') }}" alt="" width="1200" height="675" loading="lazy" decoding="async">
 
         @if ($catalogFallback)
             <p class="notice catalog-warning" role="status">Katalog cadangan sedang digunakan. Foto dan dokumen tetap

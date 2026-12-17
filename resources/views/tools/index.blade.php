@@ -13,7 +13,8 @@
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/studio-green-v2.css') }}">
-    <script src="{{ asset('js/studio-general.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ asset('css/studio-motion-v1.css') }}">
+    <script src="{{ asset('js/studio-general-v3.js') }}" defer></script>
 </head>
 
 <body>@include('partials.studio-header')<main class="container"><a class="breadcrumb" href="{{ route('home') }}"> Kembali ke
@@ -23,6 +24,7 @@
             <p>Alat dan inspirasi sederhana untuk menemani proses kreatif Anda, dari menyusun feed hingga mencoba pose
                 baru.</p>
         </header>
+    <img class="page-banner reveal" src="{{ asset('banner/03-tools.webp') }}" alt="" width="1200" height="675" loading="lazy" decoding="async">
         <div class="tool-catalog">
             <article class="tool-feature reveal">
                 <div class="tool-visual split-visual" aria-hidden="true"><span>01 / SPLITFEED</span>

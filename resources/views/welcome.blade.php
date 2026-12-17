@@ -14,10 +14,11 @@
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/studio-green-v2.css') }}">
-    <script src="{{ asset('js/studio-general.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ asset('css/studio-motion-v1.css') }}">
+    <script src="{{ asset('js/studio-general-v3.js') }}" defer></script>
 </head>
 
-<body>
+<body class="home-page">
     @include('partials.studio-header')
     <main>
         <section class="container hero" id="top"><span class="eyebrow pill reveal">WEB · TOOLS · DESAIN · PROMPT
@@ -28,6 +29,7 @@
             <div class="hero-actions reveal"><a class="button primary" href="#web">Jelajahi studio <span
                         aria-hidden="true"></span></a><a class="button ghost" href="{{ route('tools.index') }}">Lihat
                     tools gratis <span aria-hidden="true"></span></a></div>
+            <img class="home-banner" src="{{ asset('banner/01-beranda.webp') }}" alt="" width="1200" height="675" loading="lazy" decoding="async">
         </section>
         <div class="container">
             <div class="stats reveal">
@@ -45,7 +47,7 @@
             </div>
             <div class="pillar-grid">
                 <article class="pillar-card reveal">
-                    <div class="pillar-art art-web"><span>01 / WEBSITE</span><b>W</b></div>
+                    <img class="pillar-banner" src="{{ asset('banner/02-web.webp') }}" alt="" width="1200" height="675" loading="lazy" decoding="async">
                     <div class="pillar-body">
                         <h3>Web</h3>
                         <p>Temukan inspirasi website untuk berbagai ide dan industri.</p><a href="#web">Lihat katalog
@@ -53,7 +55,7 @@
                     </div>
                 </article>
                 <article class="pillar-card reveal">
-                    <div class="pillar-art art-tools"><span>02 / TOOLS</span><b>T</b></div>
+                    <img class="pillar-banner" src="{{ asset('banner/03-tools.webp') }}" alt="" width="1200" height="675" loading="lazy" decoding="async">
                     <div class="pillar-body">
                         <h3>Tools</h3>
                         <p>Alat sederhana dan sumber kreatif yang bisa langsung dicoba.</p><a
@@ -61,7 +63,7 @@
                     </div>
                 </article>
                 <article class="pillar-card reveal" id="desain">
-                    <div class="pillar-art art-design"><span>03 / DESAIN</span><b>Aa</b></div>
+                    <img class="pillar-banner" src="{{ asset('banner/04-desain.webp') }}" alt="" width="1200" height="675" loading="lazy" decoding="async">
                     <div class="pillar-body">
                         <h3>Desain</h3>
                         <p>Ruang untuk eksplorasi visual dan identitas yang berkarakter.</p><span
@@ -69,7 +71,7 @@
                     </div>
                 </article>
                 <article class="pillar-card reveal" id="prompt">
-                    <div class="pillar-art art-prompt"><span>04 / PROMPT &amp; SKILLS</span><b>P</b></div>
+                    <img class="pillar-banner" src="{{ asset('banner/05-prompt-skills.webp') }}" alt="" width="1200" height="675" loading="lazy" decoding="async">
                     <div class="pillar-body">
                         <h3>Prompt &amp; Skills</h3>
                         <p>Inspirasi untuk bereksperimen dan menyusun alur kreatif.</p><span class="card-soon">Sedang
@@ -77,11 +79,10 @@
                     </div>
                 </article>
                 <article class="pillar-card reveal" id="komunitas">
-                    <div class="pillar-art art-community"><span>05 / KOMUNITAS</span><b>∞</b></div>
+                    <img class="pillar-banner" src="{{ asset('banner/06-komunitas.webp') }}" alt="" width="1200" height="675" loading="lazy" decoding="async">
                     <div class="pillar-body">
                         <h3>Komunitas</h3>
-                        <p>Tempat untuk bertukar ide dan bertumbuh bersama.</p><span class="card-soon">Sedang
-                            disiapkan</span>
+                        <p>Tempat untuk bertukar ide dan bertumbuh bersama.</p><a href="https://discord.gg/pMJKMhDRqu" target="_blank" rel="noopener noreferrer">Gabung komunitas Discord</a>
                     </div>
                 </article>
             </div>
@@ -120,6 +121,7 @@
                     </article>
                 @endforeach
             </div>
+            <div class="catalog-more"><button class="button ghost" type="button" id="web-load-more" hidden>Lihat lebih banyak</button></div>
         </section>
         <section class="section container" id="layanan">
             <div class="section-heading reveal">
@@ -142,6 +144,7 @@
             </div>
         </section>
         <section class="section container" id="custom">
+            <img class="custom-banner reveal" src="{{ asset('banner/11-layanan-custom.webp') }}" alt="" width="1200" height="675" loading="lazy" decoding="async">
             <div class="closing-band reveal">
                 <div><span class="band-kicker">PUNYA IDE LAIN?</span>
                     <h2>Mari wujudkan <em>bersama.</em></h2>
@@ -151,7 +154,9 @@
                     rel="noopener noreferrer">Konsultasi gratis </a>
             </div>
         </section>
-    </main>@include('partials.studio-footer')
+    </main>
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Kembali ke atas halaman" hidden>↑ <span>Ke atas</span></button>
+    @include('partials.studio-footer')
 </body>
 
 </html>

@@ -10,9 +10,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/studio-green-v2.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/studio-motion-v1.css') }}">
     <link rel="stylesheet" href="{{ asset('css/model-gallery-v1.css') }}">
-    <script src="{{ asset('js/studio-general.js') }}" defer></script>
-    <script src="{{ asset('js/model-gallery-v1.js') }}" defer></script>
+    <script src="{{ asset('js/studio-general-v3.js') }}" defer></script>
+    <script src="{{ asset('js/model-gallery-v2.js') }}" defer></script>
 </head>
 <body>
 @include('partials.studio-header')
@@ -23,6 +24,7 @@
         <h1>Inspirasi pose, <em>siap dicoba.</em></h1>
         <p>Pilih model untuk melihat detail, salin prompt, dan unduh sketsa gratis.</p>
     </header>
+    <img class="page-banner reveal" src="{{ asset('banner/10-model-foto.webp') }}" alt="" width="1200" height="675" loading="lazy" decoding="async">
     @if ($catalogFallback)
         <p class="notice catalog-warning" role="status">Katalog cadangan sedang digunakan. Foto dan dokumen tetap diambil dari Cloudflare; perubahan katalog terbaru mungkin belum tampil.</p>
     @endif
@@ -49,7 +51,7 @@
                     <div class="model-body">
                         <span class="kicker">{{ $model['comparison'] ? 'MODEL + CONTOH' : 'MODEL FOTO' }}</span>
                         <h2>Model {{ $model['id'] }}</h2>
-                        <span class="model-detail-hint">Pilih gambar untuk melihat detail dan prompt.</span>
+                        <button class="button primary model-detail-button" type="button" data-model-button hidden>Lihat detail prompt</button>
                         <a class="button ghost" href="{{ route('tools.download.model', [$model['category'], $model['id']]) }}">Unduh model gratis</a>
                     </div>
                 </article>
@@ -59,8 +61,8 @@
         </div>
         @if ($models->hasPages())
             <nav class="model-pagination" aria-label="Halaman model foto">
-                @if ($models->onFirstPage())<span class="page-link disabled" aria-disabled="true">Sebelumnya</span>
-                @else<a class="page-link" href="{{ $models->previousPageUrl() }}#koleksi">Sebelumnya</a>@endif
+                @if ($models->onFirstPage())<span class="page-link disabled" aria-disabled="true">← Sebelumnya</span>
+                @else<a class="page-link" href="{{ $models->previousPageUrl() }}#koleksi">← Sebelumnya</a>@endif
                 @php
                     $current = $models->currentPage();
                     $last = $models->lastPage();
@@ -82,7 +84,7 @@
 </main>
 <dialog class="model-dialog" id="model-dialog" aria-labelledby="model-dialog-title" aria-describedby="model-prompt">
     <div class="model-dialog-inner">
-        <header class="model-dialog-head"><div><span class="kicker">DETAIL MODEL FOTO</span><h2 id="model-dialog-title">Detail model</h2></div><button class="dialog-close" type="button" data-close-model aria-label="Tutup detail model">Tutup</button></header>
+        <header class="model-dialog-head"><div><span class="kicker">DETAIL MODEL FOTO</span><h2 id="model-dialog-title">Detail model</h2></div><button class="dialog-close" type="button" data-close-model aria-label="Kembali ke daftar model">← Kembali</button></header>
         <div class="model-dialog-layout">
             <div class="model-dialog-image"><img id="model-dialog-image" alt=""></div>
             <div class="model-dialog-content"><span class="kicker">PROMPT</span>

@@ -1,0 +1,16 @@
+/* Motion patterns inspired by Motion Prompt #074, #161, #245; MIT © 2026 Shohei Ohtaki. */
+.home-banner,.page-banner,.split-banner,.custom-banner{display:block;width:min(100%,760px);height:auto;aspect-ratio:16/9;object-fit:contain;margin:36px auto;border-radius:18px;background:#1f4e5a}
+.pillar-banner{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.custom-banner{margin:0 auto 24px}
+.breadcrumb::before,.split-back::before{content:'←';display:inline-block;margin-right:8px;font-size:1.2em}
+.catalog-more{text-align:center;margin-top:28px}.catalog-more button{cursor:pointer}
+.home-page .site-header{position:sticky;top:0;width:100%;margin-inline:auto;transition:width .4s cubic-bezier(.45,0,.55,1),top .4s,border-radius .4s,box-shadow .4s;z-index:100}
+.home-page .site-header .site-nav{transition:min-height .4s cubic-bezier(.45,0,.55,1)}
+.home-page .site-header.is-shrunk{width:min(1060px,calc(100% - 32px));top:10px;border-radius:24px;background:rgba(25,67,76,.97);box-shadow:0 8px 24px #102d3250}
+.home-page .site-header.is-shrunk .site-nav{min-height:62px}
+.back-to-top{position:fixed;right:20px;bottom:20px;z-index:80;min-height:48px;padding:10px 18px;border:1px solid #b9d8d2;border-radius:999px;background:#1f4e5a;color:white;font-weight:800;cursor:pointer;box-shadow:0 4px 16px #123b4240}
+.back-to-top:hover{background:#163b40}
+.model-detail-button{cursor:pointer}.model-body .model-detail-button{margin-top:8px}.model-body .button.ghost{margin-top:4px}
+@media(prefers-reduced-motion:no-preference){.js-motion .reveal:not(.is-visible),.js-motion .reveal:nth-child(n):not(.is-visible){opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(0,.0,.2,1),transform .7s cubic-bezier(0,.0,.2,1)}.js-motion .reveal.is-visible{opacity:1;transform:none;transition:opacity .7s cubic-bezier(0,.0,.2,1),transform .7s cubic-bezier(0,.0,.2,1)}::view-transition-group(model-photo){animation-duration:.6s;animation-timing-function:cubic-bezier(.45,0,.55,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.6s}}
+@media(max-width:560px){.home-banner,.page-banner,.split-banner,.custom-banner{margin-block:24px;border-radius:12px}.home-page .site-header.is-shrunk .site-nav{min-height:62px}.home-page .site-header.is-shrunk{width:calc(100% - 20px);top:8px}.back-to-top{right:12px;bottom:12px}.back-to-top span{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.home-page .site-header,.home-page .site-header .site-nav{transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:0s!important}}

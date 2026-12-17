@@ -15,9 +15,10 @@
         rel="stylesheet" />
     <link href="{{ asset('css/splitfeed-base.css') }}" rel="stylesheet" />
     <link href="{{ asset('css/studio-green-v2.css') }}" rel="stylesheet" />
+    <link href="{{ asset('css/studio-motion-v1.css') }}" rel="stylesheet" />
     <link href="{{ asset('css/splitfeed-green-v2.css') }}" rel="stylesheet" />
     <link href="{{ asset('css/splitfeed-grid-v1.css') }}" rel="stylesheet" />
-    <script defer="" src="{{ asset('js/studio-general.js') }}"></script>
+    <script defer="" src="{{ asset('js/studio-general-v3.js') }}"></script>
     <script defer="" src="{{ asset('js/splitfeed-ig.js') }}"></script>
 </head>
 
@@ -32,6 +33,7 @@
                 <p class="design-size"><span>UKURAN AWAL DESAIN</span><strong>3.240 × 1.440 px · 3 postingan</strong>
                 </p>
             </header>
+            <img class="split-banner" src="{{ asset('banner/07-splitfeed-instagram.webp') }}" alt="" width="1200" height="675" loading="lazy" decoding="async">
             <nav aria-label="Pilih platform" class="split-tabs"><a aria-current="page"
                     href="{{ route('tools.splitfeed') }}">Instagram</a><a
                     href="{{ route('tools.splitfeed.tiktok') }}">TikTok</a></nav>
