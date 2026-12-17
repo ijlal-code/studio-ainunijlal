@@ -5,3 +5,4 @@ return [
     'public_url' => env('R2_PUBLIC_URL', 'https://assets.code1.bond'),
     'cache_seconds' => 300,
 ];
+
