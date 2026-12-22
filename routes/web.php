@@ -1,6 +1,7 @@
 <?php
 
 use App\Services\R2Catalog;
+use App\Http\Controllers\LogbookPdfController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Pagination\LengthAwarePaginator;
 
@@ -16,6 +17,8 @@ Route::get('/tools/template-surat', function (R2Catalog $catalog) {
     return view('tools.template-surat', ['documents' => $data['documents'], 'catalogUnavailable' => $data['unavailable'], 'catalogFallback' => $data['fallback']]);
 })->name('tools.template-surat');
 Route::view('/tools/logbook-kkn', 'tools.logbook-kkn')->name('tools.logbook-kkn');
+Route::post('/tools/logbook-kkn/pdf', LogbookPdfController::class)
+    ->middleware('throttle:5,1')->name('tools.logbook-kkn.pdf');
 Route::view('/tools/splitfeed', 'tools.splitfeed-ig')->name('tools.splitfeed');
 Route::view('/tools/splitfeed/tiktok', 'tools.splitfeed-tt')->name('tools.splitfeed.tiktok');
 Route::get('/tools/model-foto', function (R2Catalog $catalog) {
