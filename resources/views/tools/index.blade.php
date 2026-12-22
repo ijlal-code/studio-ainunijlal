@@ -59,6 +59,16 @@
                         class="button primary" href="{{ route('tools.model-foto') }}">Jelajahi Model Foto </a>
                 </div>
             </article>
+            <article class="tool-feature reveal">
+                <div class="tool-visual surat-visual"><span>04 / LOGBOOK KKN</span>
+                    <div class="surat-symbol" aria-hidden="true">KKN</div>
+                </div>
+                <div class="feature-body"><span class="kicker">CATATAN KEGIATAN KKN</span>
+                    <h2>Logbook KKN</h2>
+                    <p>Isi identitas dan kegiatan mingguan, lihat pratinjau, lalu unduh logbook dalam format Word atau PDF.</p>
+                    <a class="button primary" href="{{ route('tools.logbook-kkn') }}">Buka Logbook KKN</a>
+                </div>
+            </article>
         </div>
         <div class="section">
             <div class="closing-band reveal">

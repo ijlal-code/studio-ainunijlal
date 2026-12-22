@@ -15,6 +15,7 @@ Route::get('/tools/template-surat', function (R2Catalog $catalog) {
     $data = $catalog->read();
     return view('tools.template-surat', ['documents' => $data['documents'], 'catalogUnavailable' => $data['unavailable'], 'catalogFallback' => $data['fallback']]);
 })->name('tools.template-surat');
+Route::view('/tools/logbook-kkn', 'tools.logbook-kkn')->name('tools.logbook-kkn');
 Route::view('/tools/splitfeed', 'tools.splitfeed-ig')->name('tools.splitfeed');
 Route::view('/tools/splitfeed/tiktok', 'tools.splitfeed-tt')->name('tools.splitfeed.tiktok');
 Route::get('/tools/model-foto', function (R2Catalog $catalog) {
